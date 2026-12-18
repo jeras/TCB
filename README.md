@@ -180,7 +180,7 @@ while TCB-Lite would apply backpressure to the request handshake.
 Since neither provide out of order support,
 the throughput should be the same.
 
-**TODO:** For now this clames are just informed guesses.
+**TODO:** For now this claims are just informed guesses.
 Perform a proper analysis of OBI1 implementation!
 
 Compared to **AXI-Lite**, a single channel handshake is just much simpler.
