@@ -90,8 +90,8 @@ module tcb_lite_lib_logsize2byteena
     assign rsp_siz = sub.req_dly[sub.CFG.HSK.DLY].siz;
 
     // request/response address offset
-    assign req_off = sub.req_dly[0              ].adr[$clog2(sub.CFG_BUS_BYT)-1:0];
-    assign rsp_off = sub.req_dly[sub.CFG.HSK.DLY].adr[$clog2(sub.CFG_BUS_BYT)-1:0];
+    assign req_off = sub.req_dly[0              ].adr[sub.CFG_BUS_OFF-1:0];
+    assign rsp_off = sub.req_dly[sub.CFG.HSK.DLY].adr[sub.CFG_BUS_OFF-1:0];
 
 ////////////////////////////////////////////////////////////////////////////////
 // multiplexers
