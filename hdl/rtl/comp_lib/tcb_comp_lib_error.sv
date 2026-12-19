@@ -26,16 +26,16 @@ module tcb_comp_lib_error #(
     localparam int unsigned SIZ = $clog2(OFF+1)
 )(
     // TCB-Lite subordinate interface
-    input  logic               sub_req_vld,
-    output logic               sub_req_rdy,
-    input  logic               sub_req_lck,
-    input  logic               sub_req_wen,
-    input  logic     [ADR-1:0] sub_req_adr,
-    input  logic     [SIZ-1:0] sub_req_siz,
-    input  logic     [BYT-1:0] sub_req_byt,
-    input  logic     [DAT-1:0] sub_req_wdt,
-    output logic     [DAT-1:0] sub_rsp_rdt,
-    output logic               sub_rsp_err
+    input  logic           sub_req_vld,
+    output logic           sub_req_rdy,
+    input  logic           sub_req_lck,
+    input  logic           sub_req_wen,
+    input  logic [ADR-1:0] sub_req_adr,
+    input  logic [SIZ-1:0] sub_req_siz,
+    input  logic [BYT-1:0] sub_req_byt,
+    input  logic [DAT-1:0] sub_req_wdt,
+    output logic [DAT-1:0] sub_rsp_rdt,
+    output logic           sub_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////

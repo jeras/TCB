@@ -27,9 +27,9 @@ module tcb_comp_lib_decoder #(
     parameter  int unsigned IFN = 2,
     localparam int unsigned IFL = $clog2(IFN),
     // decoder address and mask array
-    parameter  logic [ADR-1:0] DAM [IFN-1:0]
+    parameter  logic [IFN*ADR-1:0] DAM = {IFN{{ADR{1'bx}}}}
 )(
-    // TCB-Lite interfaces
+    // TCB-Lite monitor interface
     input  logic           mon_req_vld,  // request handshake valid
     output logic           mon_req_rdy,  // request handshake ready
     input  logic           mon_req_lck,  // arbitration lock
@@ -62,12 +62,14 @@ module tcb_comp_lib_decoder #(
     // match
     generate
         for (genvar i=0; i<IFN; i++) begin
-            assign mch[i] = adr ==? DAM[i];
+            assign mch[i] = adr ==? DAM[i*ADR+:ADR];
         end
     endgenerate
 
     // encode (convert from one-hot to binary encoding)
-    function logic [IFL-1:0] encode (logic [IFN-1:0] val);
+    function logic [IFL-1:0] encode (
+        input logic [IFN-1:0] val
+    );
         encode = '0;
         for (int i=0; i<IFN; i++) begin
             encode |= val[i] ? i[IFL-1:0] : '0;

@@ -30,7 +30,7 @@ module tcb_comp_lib_arbiter #(
     parameter  int unsigned IFN = 2,
     localparam int unsigned IFL = $clog2(IFN),
     // interface priorities (lower number is higher priority)
-    parameter  bit unsigned [IFL-1:0] PRI [IFN-1:0]
+    parameter  bit unsigned [IFN*IFL-1:0] PRI = {IFN{{IFL{1'bx}}}}
 )(
     // system signals
     input  logic               clk,
@@ -47,7 +47,7 @@ module tcb_comp_lib_arbiter #(
     output logic [IFN*DAT-1:0] mon_rsp_rdt,
     output logic [IFN    -1:0] mon_rsp_err,
     // control
-    output logic [IFL    -1:0] sel  // select
+    output logic [    IFL-1:0] sel  // select
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -55,13 +55,13 @@ module tcb_comp_lib_arbiter #(
 ////////////////////////////////////////////////////////////////////////////////
 
     // interface signal copies which can be indexed
-    logic           tcb_vld [IFN-1:0];  // valid
-    logic           tcb_trn [IFN-1:0];  // transfer
-    logic           tcb_lck [IFN-1:0];  // lock
+    logic [IFN    -1:0] tcb_vld;  // valid
+    logic [IFN    -1:0] tcb_trn;  // transfer
+    logic [IFN    -1:0] tcb_lck;  // lock
     // select signal
-    logic [IFL-1:0] sel_cmb;  // combinational
-    logic [IFL-1:0] sel_reg;  // registered
-    logic           sel_lck;  // locked
+    logic [    IFL-1:0] sel_cmb;  // combinational
+    logic [    IFL-1:0] sel_reg;  // registered
+    logic               sel_lck;  // locked
 
     // extract valid and transfer from TCB interfaces
     generate
@@ -76,20 +76,22 @@ module tcb_comp_lib_arbiter #(
 // fixed priority arbiter
 ////////////////////////////////////////////////////////////////////////////////
 
-    typedef logic select_t [IFN-1:0];
+    typedef logic [IFN-1:0] select_t;
 
     // priority reorder
     function automatic select_t reorder (
-        logic                  val [IFN-1:0],  // input
-        bit unsigned [IFL-1:0] ord [IFN-1:0]   // order
+        input logic        [IFN    -1:0] val,  // input
+        input bit unsigned [IFN*IFL-1:0] ord   // order
     );
         for (int unsigned i=0; i<IFN; i++) begin
-            reorder[i] = val[ord[i]];
+            reorder[i] = val[ord[i]*IFL+:IFL];
         end
     endfunction: reorder
 
     // priority encode
-    function automatic logic [IFL-1:0] encode (select_t val);
+    function automatic logic [IFL-1:0] encode (
+        input select_t val
+    );
         encode = 'x;  // optimization of undefined encodings
         for (int i=IFN; i>=0; i--) begin
             if (val[i])  encode = i[IFL-1:0];
@@ -97,7 +99,7 @@ module tcb_comp_lib_arbiter #(
     endfunction: encode
 
     // combinational select
-    assign sel_cmb = PRI[encode(reorder(tcb_vld, PRI))];
+    assign sel_cmb = PRI[encode(reorder(tcb_vld, PRI))*IFL+:IFL];
 
     // locking
     always_ff @(posedge clk, posedge rst)
