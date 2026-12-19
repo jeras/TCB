@@ -108,7 +108,7 @@ interface tcb_lite_if
         begin
             trn_tmp <= trn_dly[i-1];
             if (trn_dly[i-1]) begin
-                req_tmp <= req_dly[i-i];
+                req_tmp <= req_dly[i-1];
             end
         end
     end: dly
