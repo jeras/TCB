@@ -30,14 +30,15 @@ module tcb_comp_lib_decoder #(
     parameter  logic [IFN*ADR-1:0] DAM = {IFN{{ADR{1'bx}}}}
 )(
     // TCB-Lite monitor interface
-    input  logic           mon_req_vld,  // request handshake valid
-    output logic           mon_req_rdy,  // request handshake ready
-    input  logic           mon_req_lck,  // arbitration lock
-    input  logic           mon_req_wen,  // write enable
-    input  logic [ADR-1:0] mon_req_adr,  // address
-    input  logic [SIZ-1:0] mon_req_siz,  // transfer size
-    input  logic [BYT-1:0] mon_req_byt,  // byte enable
-    input  logic [DAT-1:0] mon_req_wdt,  // write data
+    input  logic           mon_req_vld,
+    input  logic           mon_req_rdy,
+    input  logic           mon_req_lck,
+    input  logic           mon_req_wen,
+    input  logic           mon_req_ren,
+    input  logic [ADR-1:0] mon_req_adr,
+    input  logic [SIZ-1:0] mon_req_siz,
+    input  logic [BYT-1:0] mon_req_byt,
+    input  logic [DAT-1:0] mon_req_wdt,
     // control
     output logic [IFL-1:0] sel,  // decoder select
     output logic           err   // decoder error (no matches)

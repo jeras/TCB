@@ -30,6 +30,7 @@ module tcb_comp_lib_error #(
     output logic           sub_req_rdy,
     input  logic           sub_req_lck,
     input  logic           sub_req_wen,
+    input  logic           sub_req_ren,
     input  logic [ADR-1:0] sub_req_adr,
     input  logic [SIZ-1:0] sub_req_siz,
     input  logic [BYT-1:0] sub_req_byt,

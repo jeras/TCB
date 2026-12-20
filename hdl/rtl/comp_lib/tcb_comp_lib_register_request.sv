@@ -36,6 +36,7 @@ module tcb_comp_lib_register_request #(
     output logic           sub_req_rdy,
     input  logic           sub_req_lck,
     input  logic           sub_req_wen,
+    input  logic           sub_req_ren,
     input  logic [ADR-1:0] sub_req_adr,
     input  logic [SIZ-1:0] sub_req_siz,
     input  logic [BYT-1:0] sub_req_byt,
@@ -43,16 +44,17 @@ module tcb_comp_lib_register_request #(
     output logic [DAT-1:0] sub_rsp_rdt,
     output logic           sub_rsp_err,
     // TCB-Lite manager interface
-    input  logic           man_req_vld,
-    output logic           man_req_rdy,
-    input  logic           man_req_lck,
-    input  logic           man_req_wen,
-    input  logic [ADR-1:0] man_req_adr,
-    input  logic [SIZ-1:0] man_req_siz,
-    input  logic [BYT-1:0] man_req_byt,
-    input  logic [DAT-1:0] man_req_wdt,
-    output logic [DAT-1:0] man_rsp_rdt,
-    output logic           man_rsp_err
+    output logic           man_req_vld,
+    input  logic           man_req_rdy,
+    output logic           man_req_lck,
+    output logic           man_req_wen,
+    output logic           man_req_ren,
+    output logic [ADR-1:0] man_req_adr,
+    output logic [SIZ-1:0] man_req_siz,
+    output logic [BYT-1:0] man_req_byt,
+    output logic [DAT-1:0] man_req_wdt,
+    input  logic [DAT-1:0] man_rsp_rdt,
+    input  logic           man_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -79,6 +81,7 @@ module tcb_comp_lib_register_request #(
     if (sub_req_trn) begin
         man_req_lck <= sub_req_lck;
         man_req_wen <= sub_req_wen;
+        man_req_ren <= sub_req_ren;
         man_req_adr <= sub_req_adr;
         man_req_siz <= sub_req_siz;
         man_req_byt <= sub_req_byt;
@@ -88,7 +91,7 @@ module tcb_comp_lib_register_request #(
     generate
     case (OPT)
         "POWER": begin
-            case (sub.CFG.BUS.MOD)
+            case (MOD)
                 // logarithmic size
                 1'b0: begin: byt
                     // write data
@@ -109,7 +112,7 @@ module tcb_comp_lib_register_request #(
                         if (sub_req_trn & sub_req_wen) begin
                             if (sub_req_byt[i]) begin
                                 man_req_wdt[i*8+:8] <= sub_req_wdt[i*8+:8];
-                            end 
+                            end
                         end
                     end: wdt
                 end: byt

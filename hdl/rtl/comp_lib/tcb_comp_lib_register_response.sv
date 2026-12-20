@@ -36,6 +36,7 @@ module tcb_comp_lib_register_response #(
     output logic           sub_req_rdy,
     input  logic           sub_req_lck,
     input  logic           sub_req_wen,
+    input  logic           sub_req_ren,
     input  logic [ADR-1:0] sub_req_adr,
     input  logic [SIZ-1:0] sub_req_siz,
     input  logic [BYT-1:0] sub_req_byt,
@@ -43,16 +44,17 @@ module tcb_comp_lib_register_response #(
     output logic [DAT-1:0] sub_rsp_rdt,
     output logic           sub_rsp_err,
     // TCB-Lite manager interface
-    input  logic           man_req_vld,
-    output logic           man_req_rdy,
-    input  logic           man_req_lck,
-    input  logic           man_req_wen,
-    input  logic [ADR-1:0] man_req_adr,
-    input  logic [SIZ-1:0] man_req_siz,
-    input  logic [BYT-1:0] man_req_byt,
-    input  logic [DAT-1:0] man_req_wdt,
-    output logic [DAT-1:0] man_rsp_rdt,
-    output logic           man_rsp_err
+    output logic           man_req_vld,
+    input  logic           man_req_rdy,
+    output logic           man_req_lck,
+    output logic           man_req_wen,
+    output logic           man_req_ren,
+    output logic [ADR-1:0] man_req_adr,
+    output logic [SIZ-1:0] man_req_siz,
+    output logic [BYT-1:0] man_req_byt,
+    output logic [DAT-1:0] man_req_wdt,
+    input  logic [DAT-1:0] man_rsp_rdt,
+    input  logic           man_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -65,6 +67,7 @@ module tcb_comp_lib_register_response #(
     // request
     assign man_req_lck = sub_req_lck;
     assign man_req_wen = sub_req_wen;
+    assign man_req_ren = sub_req_ren;
     assign man_req_adr = sub_req_adr;
     assign man_req_siz = sub_req_siz;
     assign man_req_byt = sub_req_byt;
@@ -79,9 +82,9 @@ module tcb_comp_lib_register_response #(
                     // read data (logarithmic size)
                     for (genvar i=0; i<BYT; i++) begin: rdt
                         always_ff @(posedge clk)
-                        if (man.trn_dly[DLY] & ~sub_req_wen) begin
+                        if (man.trn_dly[DLY] & sub_req_ren) begin
                             if (i < (1<<sub_req_siz)) begin
-                                sub_rsp_rdt[i*8+:8] <= man_rsp_rdt[i*8+:8]; 
+                                sub_rsp_rdt[i*8+:8] <= man_rsp_rdt[i*8+:8];
                             end
                         end
                     end: rdt
@@ -90,7 +93,7 @@ module tcb_comp_lib_register_response #(
                     // read data (byte enable)
                     for (genvar i=0; i<BYT; i++) begin: rdt
                         always_ff @(posedge clk)
-                        if (man.trn_dly[DLY] & ~sub_req_wen) begin
+                        if (man.trn_dly[DLY] & sub_req_ren) begin
                             if (sub_req_byt[i]) begin
                                 sub_rsp_rdt[i*8+:8] <= man_rsp_rdt[i*8+:8];
                             end

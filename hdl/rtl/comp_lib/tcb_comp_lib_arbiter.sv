@@ -37,15 +37,14 @@ module tcb_comp_lib_arbiter #(
     input  logic               rst,
     // TCB-Lite monitor interfaces
     input  logic [IFN    -1:0] mon_req_vld,
-    output logic [IFN    -1:0] mon_req_rdy,
+    input  logic [IFN    -1:0] mon_req_rdy,
     input  logic [IFN    -1:0] mon_req_lck,
     input  logic [IFN    -1:0] mon_req_wen,
+    input  logic [IFN    -1:0] mon_req_ren,
     input  logic [IFN*ADR-1:0] mon_req_adr,
     input  logic [IFN*SIZ-1:0] mon_req_siz,
     input  logic [IFN*BYT-1:0] mon_req_byt,
     input  logic [IFN*DAT-1:0] mon_req_wdt,
-    output logic [IFN*DAT-1:0] mon_rsp_rdt,
-    output logic [IFN    -1:0] mon_rsp_err,
     // control
     output logic [    IFL-1:0] sel  // select
 );

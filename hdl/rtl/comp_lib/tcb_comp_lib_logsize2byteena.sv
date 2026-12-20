@@ -35,21 +35,25 @@ module tcb_comp_lib_logsize2byteena #(
     output logic           sub_req_rdy,
     input  logic           sub_req_lck,
     input  logic           sub_req_wen,
+    input  logic           sub_req_ren,
     input  logic [ADR-1:0] sub_req_adr,
     input  logic [SIZ-1:0] sub_req_siz,
+    input  logic [BYT-1:0] sub_req_byt,
     input  logic [DAT-1:0] sub_req_wdt,
     output logic [DAT-1:0] sub_rsp_rdt,
     output logic           sub_rsp_err,
     // TCB-Lite manager interface
-    input  logic           man_req_vld,
-    output logic           man_req_rdy,
-    input  logic           man_req_lck,
-    input  logic           man_req_wen,
-    input  logic [ADR-1:0] man_req_adr,
-    input  logic [BYT-1:0] man_req_byt,
-    input  logic [DAT-1:0] man_req_wdt,
-    output logic [DAT-1:0] man_rsp_rdt,
-    output logic           man_rsp_err
+    output logic           man_req_vld,
+    input  logic           man_req_rdy,
+    output logic           man_req_lck,
+    output logic           man_req_wen,
+    output logic           man_req_ren,
+    output logic [ADR-1:0] man_req_adr,
+    output logic [SIZ-1:0] man_req_siz,
+    output logic [BYT-1:0] man_req_byt,
+    output logic [DAT-1:0] man_req_wdt,
+    input  logic [DAT-1:0] man_rsp_rdt,
+    input  logic           man_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -69,7 +73,9 @@ module tcb_comp_lib_logsize2byteena #(
     // request
     assign man_req_lck = sub_req_lck;
     assign man_req_wen = sub_req_wen;
+    assign man_req_ren = sub_req_ren;
     assign man_req_adr = sub_req_adr;
+    assign man_req_siz = sub_req_siz;
 
 ////////////////////////////////////////////////////////////////////////////////
 // local signals

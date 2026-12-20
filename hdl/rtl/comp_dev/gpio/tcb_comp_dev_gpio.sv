@@ -53,6 +53,7 @@ module tcb_comp_dev_gpio #(
     output logic           sub_req_rdy,
     input  logic           sub_req_lck,
     input  logic           sub_req_wen,
+    input  logic           sub_req_ren,
     input  logic [ADR-1:0] sub_req_adr,
     input  logic [SIZ-1:0] sub_req_siz,
     input  logic [BYT-1:0] sub_req_byt,
@@ -105,7 +106,7 @@ module tcb_comp_dev_gpio #(
         .sys_wad  (sys_req_adr),
         .sys_wdt  (sub_req_wdt),
         // system read interface
-        .sys_ren  (sys_req_trn & ~sub_req_wen),
+        .sys_ren  (sys_req_trn & sub_req_ren),
         .sys_rad  (sys_req_adr),
         .sys_rdt  (sub_rsp_rdt),
         // interrupt request interface

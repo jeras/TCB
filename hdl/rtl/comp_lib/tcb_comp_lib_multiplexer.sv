@@ -38,6 +38,7 @@ module tcb_comp_lib_multiplexer #(
     output logic [IFN    -1:0] sub_req_rdy,
     input  logic [IFN    -1:0] sub_req_lck,
     input  logic [IFN    -1:0] sub_req_wen,
+    input  logic [IFN    -1:0] sub_req_ren,
     input  logic [IFN*ADR-1:0] sub_req_adr,
     input  logic [IFN*SIZ-1:0] sub_req_siz,
     input  logic [IFN*BYT-1:0] sub_req_byt,
@@ -45,16 +46,17 @@ module tcb_comp_lib_multiplexer #(
     output logic [IFN*DAT-1:0] sub_rsp_rdt,
     output logic [IFN    -1:0] sub_rsp_err,
     // TCB-Lite manager interface
-    input  logic               man_req_vld,
-    output logic               man_req_rdy,
-    input  logic               man_req_lck,
-    input  logic               man_req_wen,
-    input  logic     [ADR-1:0] man_req_adr,
-    input  logic     [SIZ-1:0] man_req_siz,
-    input  logic     [BYT-1:0] man_req_byt,
-    input  logic     [DAT-1:0] man_req_wdt,
-    output logic     [DAT-1:0] man_rsp_rdt,
-    output logic               man_rsp_err
+    output logic               man_req_vld,
+    input  logic               man_req_rdy,
+    output logic               man_req_lck,
+    output logic               man_req_wen,
+    output logic               man_req_ren,
+    output logic     [ADR-1:0] man_req_adr,
+    output logic     [SIZ-1:0] man_req_siz,
+    output logic     [BYT-1:0] man_req_byt,
+    output logic     [DAT-1:0] man_req_wdt,
+    input  logic     [DAT-1:0] man_rsp_rdt,
+    input  logic               man_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -74,6 +76,7 @@ module tcb_comp_lib_multiplexer #(
     // request
     logic           lck [IFN-1:0];
     logic           wen [IFN-1:0];
+    logic           ren [IFN-1:0];
     logic [ADR-1:0] adr [IFN-1:0];
     logic [SIZ-1:0] siz [IFN-1:0];
     logic [BYT-1:0] byt [IFN-1:0];
@@ -110,6 +113,7 @@ module tcb_comp_lib_multiplexer #(
         // request
         assign lck[i] = sub_req_lck[i         ];
         assign wen[i] = sub_req_wen[i         ];
+        assign ren[i] = sub_req_ren[i         ];
         assign adr[i] = sub_req_adr[i*ADR+:ADR];
         assign siz[i] = sub_req_siz[i*SIZ+:SIZ];
         assign byt[i] = sub_req_byt[i*BYT+:BYT];
@@ -122,6 +126,7 @@ module tcb_comp_lib_multiplexer #(
     // request multiplexer
     assign man_req_lck = lck[sub_sel];
     assign man_req_wen = wen[sub_sel];
+    assign man_req_ren = ren[sub_sel];
     assign man_req_adr = adr[sub_sel];
     assign man_req_siz = siz[sub_sel];
     assign man_req_byt = byt[sub_sel];

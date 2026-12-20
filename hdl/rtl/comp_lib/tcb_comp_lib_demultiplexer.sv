@@ -38,6 +38,7 @@ module tcb_comp_lib_demultiplexer #(
     output logic               sub_req_rdy,
     input  logic               sub_req_lck,
     input  logic               sub_req_wen,
+    input  logic               sub_req_ren,
     input  logic     [ADR-1:0] sub_req_adr,
     input  logic     [SIZ-1:0] sub_req_siz,
     input  logic     [BYT-1:0] sub_req_byt,
@@ -45,16 +46,17 @@ module tcb_comp_lib_demultiplexer #(
     output logic     [DAT-1:0] sub_rsp_rdt,
     output logic               sub_rsp_err,
     // TCB-Lite manager interfaces
-    input  logic [IFN    -1:0] man_req_vld,
-    output logic [IFN    -1:0] man_req_rdy,
-    input  logic [IFN    -1:0] man_req_lck,
-    input  logic [IFN    -1:0] man_req_wen,
-    input  logic [IFN*ADR-1:0] man_req_adr,
-    input  logic [IFN*SIZ-1:0] man_req_siz,
-    input  logic [IFN*BYT-1:0] man_req_byt,
-    input  logic [IFN*DAT-1:0] man_req_wdt,
-    output logic [IFN*DAT-1:0] man_rsp_rdt,
-    output logic [IFN    -1:0] man_rsp_err
+    output logic [IFN    -1:0] man_req_vld,
+    input  logic [IFN    -1:0] man_req_rdy,
+    output logic [IFN    -1:0] man_req_lck,
+    output logic [IFN    -1:0] man_req_wen,
+    output logic [IFN    -1:0] man_req_ren,
+    output logic [IFN*ADR-1:0] man_req_adr,
+    output logic [IFN*SIZ-1:0] man_req_siz,
+    output logic [IFN*BYT-1:0] man_req_byt,
+    output logic [IFN*DAT-1:0] man_req_wdt,
+    input  logic [IFN*DAT-1:0] man_rsp_rdt,
+    input  logic [IFN    -1:0] man_rsp_err
 );
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -113,6 +115,7 @@ module tcb_comp_lib_demultiplexer #(
         // request
         assign man_req_lck[i         ] = (req_sel == i[IFL-1:0]) ? sub_req_lck : 'x;
         assign man_req_wen[i         ] = (req_sel == i[IFL-1:0]) ? sub_req_wen : 'x;
+        assign man_req_ren[i         ] = (req_sel == i[IFL-1:0]) ? sub_req_ren : 'x;
         assign man_req_adr[i*ADR+:ADR] = (req_sel == i[IFL-1:0]) ? sub_req_adr : 'x;
         assign man_req_siz[i*SIZ+:SIZ] = (req_sel == i[IFL-1:0]) ? sub_req_siz : 'x;
         assign man_req_byt[i*BYT+:BYT] = (req_sel == i[IFL-1:0]) ? sub_req_byt : 'x;
