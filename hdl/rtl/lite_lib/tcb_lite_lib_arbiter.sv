@@ -70,8 +70,8 @@ module tcb_lite_lib_arbiter
 
     // priority reorder
     function automatic select_t reorder (
-        logic                  val [IFN-1:0],  // input
-        bit unsigned [IFL-1:0] ord [IFN-1:0]   // order
+        input logic                  val [IFN-1:0],  // input
+        input bit unsigned [IFL-1:0] ord [IFN-1:0]   // order
     );
         for (int unsigned i=0; i<IFN; i++) begin
             reorder[i] = val[ord[i]];
@@ -79,9 +79,11 @@ module tcb_lite_lib_arbiter
     endfunction: reorder
 
     // priority encode
-    function automatic logic [IFL-1:0] encode (select_t val);
+    function automatic logic [IFL-1:0] encode (
+        input select_t val
+    );
         encode = 'x;  // optimization of undefined encodings
-        for (int i=IFN; i>=0; i--) begin
+        for (int i=IFN-1; i>=0; i--) begin
             if (val[i])  encode = i[IFL-1:0];
         end
     endfunction: encode

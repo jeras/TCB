@@ -92,7 +92,7 @@ module tcb_comp_lib_arbiter #(
         input select_t val
     );
         encode = 'x;  // optimization of undefined encodings
-        for (int i=IFN; i>=0; i--) begin
+        for (int i=IFN-1; i>=0; i--) begin
             if (val[i])  encode = i[IFL-1:0];
         end
     endfunction: encode

@@ -65,7 +65,9 @@ module tcb_lite_lib_decoder
     endgenerate
 
     // encode (convert from one-hot to binary encoding)
-    function logic [IFL-1:0] encode (logic [IFN-1:0] val);
+    function logic [IFL-1:0] encode (
+        input logic [IFN-1:0] val
+    );
         encode = '0;
         for (int i=0; i<IFN; i++) begin
             encode |= val[i] ? i[IFL-1:0] : '0;
