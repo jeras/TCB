@@ -26,7 +26,7 @@ module tcb_comp_lib_register_request #(
     localparam int unsigned OFF = $clog2(BYT),
     localparam int unsigned SIZ = $clog2(OFF+1),
     // optimizations
-    parameter string OPT = "POWER"  // optimization for "POWER" or "COMPLEXITY"
+    parameter string OPT = "COMPLEXITY"  // optimization for "POWER" or "COMPLEXITY"
 )(
     // system signals
     input  logic           clk,
